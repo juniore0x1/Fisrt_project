@@ -1,0 +1,40 @@
+def addition(a, b):
+    return a + b
+def subtraction(a, b):
+    return a - b    
+def multiplication(a, b):
+    return a * b    
+def division(a, b):
+    if b == 0:
+        return "Error: Division by zero"
+    return a / b
+def calculator(operatore, a, b):
+    if operatore == '+':
+        return addition(a, b)
+    elif operatore == '-':
+        return subtraction(a, b)
+    elif operatore == '*':
+        return multiplication(a, b)
+    elif operatore == '/':
+        return division(a, b)
+    else:
+        return "Error: Invalid operator"
+    
+
+    a = int(input("Enter first number: "))
+    b = int(input("Enter second number: "))
+    operatore = input("Enter operator (+, -, *, /): ")
+    result = calculator(operatore, a, b)
+    operatore = input("Enter operator (+, -, *, /)")
+    while operatore in ['+', '-', '*', '/']:
+        a = result
+        b = int(input("Enter next number: "))
+        result = calculator(operatore, a, b)
+        operatore = input("Enter operator (+, -, *, /) or any other key to exit: ")
+
+        
+    print("Result:", result) 
+    
+
+
+    
